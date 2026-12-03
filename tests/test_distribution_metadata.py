@@ -20,7 +20,7 @@ def test_clean_core_wheel_uses_public_distribution_family(tmp_path):
     with tarfile.open(fileobj=io.BytesIO(archive)) as files:
         files.extractall(source, filter='data')
     distributions = tmp_path / 'dist'
-    result = subprocess.run([sys.executable, '-m', 'build', '--wheel', '--no-isolation',
+    result = subprocess.run([sys.executable, '-m', 'build', '--no-isolation',
                              '--outdir', str(distributions), str(source)],
                             capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
@@ -38,3 +38,11 @@ def test_clean_core_wheel_uses_public_distribution_family(tmp_path):
         assert f"__version__ = '{version}'".encode() in wheel.read('prosaic/__init__.py')
         assert b'prosaic = prosaic.cli:main' in wheel.read(
             metadata_path.replace('METADATA', 'entry_points.txt'))
+        reference = metadata_path.removesuffix('.dist-info/METADATA') + '.data/data/share/doc/b3-prosaic/'
+        for path in ('README.md', 'CHANGELOG.md', 'docs/catalogue-ontology.md',
+                     'examples/01-basic-write-preview-revert/.prosaic/commands/release.md',
+                     'examples/01-basic-write-preview-revert/expected-output/01-preview.txt'):
+            assert wheel.read(reference + path) == (source / path).read_bytes()
+    with tarfile.open(next(distributions.glob('*.tar.gz'))) as sdist:
+        assert any(entry.name.endswith('/tests/examples/fixtures/valid-manifest.json')
+                   for entry in sdist)

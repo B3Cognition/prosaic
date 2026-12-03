@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "b3-prosaic"
-version = "0.5.1.post1"
+version = "0.5.1.post2"
 description = "Canonical Markdown prose distribution engine"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ license-files = ["LICENSE", "NOTICE"]
 [project.urls]
 Repository = "https://github.com/B3Cognition/prosaic"
 Issues = "https://github.com/B3Cognition/prosaic/issues"
-Changelog = "https://github.com/B3Cognition/prosaic/releases/tag/v0.5.1.post1"
+Changelog = "https://github.com/B3Cognition/prosaic/releases/tag/v0.5.1.post2"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "build>=1", "setuptools>=77", "wheel>=0.45", "packaging>=24"]
@@ -28,6 +28,47 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 prosaic = ["data/*.json"]
+
+[tool.setuptools.data-files]
+"share/doc/b3-prosaic" = ["README.md", "CHANGELOG.md"]
+"share/doc/b3-prosaic/docs" = ["docs/*.md"]
+"share/doc/b3-prosaic/docs/release-history" = ["docs/release-history/*.md"]
+"share/doc/b3-prosaic/examples" = ["examples/.gitignore-template", "examples/README.md"]
+"share/doc/b3-prosaic/examples/01-basic-write-preview-revert" = [
+    "examples/01-basic-write-preview-revert/.gitignore",
+    "examples/01-basic-write-preview-revert/README.md",
+    "examples/01-basic-write-preview-revert/example.manifest.json",
+    "examples/01-basic-write-preview-revert/prosaic.config.yaml",
+]
+"share/doc/b3-prosaic/examples/01-basic-write-preview-revert/.prosaic/commands" = ["examples/01-basic-write-preview-revert/.prosaic/commands/*.md"]
+"share/doc/b3-prosaic/examples/01-basic-write-preview-revert/.prosaic/rules" = ["examples/01-basic-write-preview-revert/.prosaic/rules/*.md"]
+"share/doc/b3-prosaic/examples/01-basic-write-preview-revert/expected-output" = ["examples/01-basic-write-preview-revert/expected-output/*.txt"]
+"share/doc/b3-prosaic/examples/02-multi-artifact-type" = [
+    "examples/02-multi-artifact-type/.gitignore",
+    "examples/02-multi-artifact-type/README.md",
+    "examples/02-multi-artifact-type/example.manifest.json",
+    "examples/02-multi-artifact-type/prosaic.config.yaml",
+]
+"share/doc/b3-prosaic/examples/02-multi-artifact-type/.prosaic/commands" = ["examples/02-multi-artifact-type/.prosaic/commands/*.md"]
+"share/doc/b3-prosaic/examples/02-multi-artifact-type/.prosaic/rules" = ["examples/02-multi-artifact-type/.prosaic/rules/*.md"]
+"share/doc/b3-prosaic/examples/02-multi-artifact-type/.prosaic/skills" = ["examples/02-multi-artifact-type/.prosaic/skills/*.md"]
+"share/doc/b3-prosaic/examples/02-multi-artifact-type/.prosaic/subagents" = ["examples/02-multi-artifact-type/.prosaic/subagents/*.md"]
+"share/doc/b3-prosaic/examples/02-multi-artifact-type/expected-output" = ["examples/02-multi-artifact-type/expected-output/*.txt"]
+"share/doc/b3-prosaic/examples/03-import" = ["examples/03-import/.gitignore", "examples/03-import/README.md", "examples/03-import/example.manifest.json"]
+"share/doc/b3-prosaic/examples/03-import/expected-output" = ["examples/03-import/expected-output/*.txt"]
+"share/doc/b3-prosaic/examples/03-import/foreign-fixture/.claude" = ["examples/03-import/foreign-fixture/.claude/*.md"]
+"share/doc/b3-prosaic/examples/04-resolve" = [
+    "examples/04-resolve/.gitignore",
+    "examples/04-resolve/README.md",
+    "examples/04-resolve/example.manifest.json",
+    "examples/04-resolve/prosaic.config.yaml",
+]
+"share/doc/b3-prosaic/examples/04-resolve/.prosaic/rules" = ["examples/04-resolve/.prosaic/rules/*.md"]
+"share/doc/b3-prosaic/examples/04-resolve/expected-output" = ["examples/04-resolve/expected-output/*.txt"]
+"share/doc/b3-prosaic/examples/05-multi-repository" = ["examples/05-multi-repository/.gitignore", "examples/05-multi-repository/README.md", "examples/05-multi-repository/example.manifest.json"]
+"share/doc/b3-prosaic/examples/05-multi-repository/company-source/.prosaic/rules" = ["examples/05-multi-repository/company-source/.prosaic/rules/*.md"]
+"share/doc/b3-prosaic/examples/05-multi-repository/consuming-app" = ["examples/05-multi-repository/consuming-app/.gitignore", "examples/05-multi-repository/consuming-app/prosaic.config.yaml"]
+"share/doc/b3-prosaic/examples/05-multi-repository/expected-output" = ["examples/05-multi-repository/expected-output/*.txt"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

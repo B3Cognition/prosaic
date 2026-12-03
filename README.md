@@ -34,6 +34,22 @@ layout. `prosaic check` verifies generated output for CI. See the
 [0.5.0 release notes](docs/release-0.5.0.md) and
 [native output contracts](docs/native-output-contracts.md).
 
+## Documentation and examples for your installed version
+
+Wheels include the README, changelog, guides, and examples under `share/doc/b3-prosaic/`
+in the installation prefix. Run `python -m pip show --files b3-prosaic` to locate
+them from the package's installation record. Copy the `examples/` directory to a writable
+location before editing configurations or running examples.
+
+The source distribution for the same version also includes the test sources and their
+fixtures. Use the version reported by `pip show` in place of `VERSION`.
+
+```sh
+python -m pip download --no-deps --no-binary=:all: 'b3-prosaic==VERSION'
+```
+
+See the [GitHub releases](https://github.com/B3Cognition/prosaic/releases) for tagged source and release notes.
+
 ## Install
 
 Prosaic requires Python 3.11+. Its public distribution is `b3-prosaic`; the
