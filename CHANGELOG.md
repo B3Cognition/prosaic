@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1.post2] - 2026-12-03
+
+- Include the README, changelog, guides, release notes, and examples in the
+  installed wheel. Run `python -m pip show --files b3-prosaic` to locate them.
+- Include the complete test sources and fixtures in the source distribution.
+
 ## [0.5.1.post1] - 2026-11-13
 
 - Fix the PyPI package description and add a direct Changelog link to these
